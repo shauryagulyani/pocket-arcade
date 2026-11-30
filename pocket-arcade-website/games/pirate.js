@@ -20,10 +20,10 @@ addStyle('pirate', `
   @keyframes secretPulse { 0%,100% { opacity:.45; } 50% { opacity:1; } }
   .pg-log { list-style:none; margin:8px 0 0; padding:0; font-size:12px; opacity:.75; text-align:left; }
   .pg-log li { padding:1px 4px; }
-/* Hidden planet */
+/* the thing in the dark */
 .scare { position:fixed; inset:0; z-index:9999; background:radial-gradient(circle at 50% 45%, #2a0000 0%, #000 70%);
   display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; overflow:hidden;
-  animation:none; }
+  animation:scareIn .5s steps(6) both, flick 3s infinite; }
 .scare::after { content:''; position:absolute; inset:0; pointer-events:none;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 4px); }
 .scare-inner { animation:shake .12s infinite; }
@@ -42,7 +42,7 @@ addStyle('pirate', `
 @keyframes glitch { 0%,100% { transform:translate(0); } 20% { transform:translate(-4px,2px) skewX(6deg); }
   40% { transform:translate(4px,-2px); } 60% { transform:translate(-2px,0) skewX(-8deg); } 80% { transform:translate(3px,1px); } }
 @keyframes scareIn { from { opacity:0; transform:scale(1.5); } to { opacity:1; transform:scale(1); } }
-@media all {
+@media (prefers-reduced-motion: reduce) {
   .scare, .scare-inner, .scare-title, .scare-sub, .scare-key, .scare-jup { animation:none; }
 }
 `);
@@ -205,13 +205,13 @@ function pirate(el) {
     scareEl.className = 'scare';
     scareEl.innerHTML = `<div class="scare-inner">
       <div class="scare-icons"><span class="scare-key">🔑</span><canvas class="scare-jup" width="90" height="90"></canvas></div>
-      <h1 class="scare-title" data-text="COSMIC DISCOVERY">COSMIC DISCOVERY</h1>
-      <p class="scare-sub">You found Jupiter!</p>
+      <h1 class="scare-title" data-text="KIES KIES">KIES KIES</h1>
+      <p class="scare-sub">the kies are coming</p>
       <small class="scare-x">click to look away</small></div>`;
     document.body.appendChild(scareEl);
     drawJupiter(scareEl.querySelector('canvas'));
     scareEl.addEventListener('click', closeScare);
-
+    scareSound();
   }
   function closeScare() { if (scareEl) { scareEl.remove(); scareEl = null; } }
 
@@ -239,7 +239,7 @@ function pirate(el) {
     }
     if (e.key && e.key.length === 1) {
       typed = (typed + e.key.toLowerCase()).slice(-4);
-      if (typed === 'star') { typed = ''; scare(); }
+      if (typed === 'kies') { typed = ''; scare(); }
     }
   };
   document.addEventListener('keydown', kd);
