@@ -52,12 +52,12 @@ function pirate(el) {
     {id: 'gold',    name: 'Weekly Gold Outfit',          icon: '👑',  odds: 1562500, boost: 7.5, col: '#ffd24a'},
     {id: 'access',  name: 'Pirate Shop Access',          icon: '🏴‍☠️', odds: 137500,  boost: 1.5, col: '#b86bff'},
     {id: 'vehicle', name: 'Weekly Vehicle & Decal',      icon: '🚙',  odds: 7813,    boost: 10,  col: '#4dc3ff'},
-    {id: 'pickaxe', name: 'Weekly Pickaxe or Backbling', icon: '⛏️',  odds: 568,     boost: 1,   col: '#5cffb0'},
-    {id: 'jam',     name: 'Weekly Jam Track',            icon: '🎵',  odds: 391,     boost: 1,   col: '#ff7aa2'},
-    {id: 'loading', name: 'Weekly Loading Screen',       icon: '🖼️',  odds: 272,     boost: 1,   col: '#7fe0d0'},
+    {id: 'pickaxe', name: 'Weekly Pickaxe or Backbling', icon: '⛏️',  odds: 568,     boost: 1.2,   col: '#5cffb0'},
+    {id: 'jam',     name: 'Weekly Jam Track',            icon: '🎵',  odds: 391,     boost: 1.5,   col: '#ff7aa2'},
+    {id: 'loading', name: 'Weekly Loading Screen',       icon: '🖼️',  odds: 272,     boost: 2.5,   col: '#7fe0d0'},
     {id: 'gizmo',   name: 'Gizmo (any)',                 icon: '🔧',  odds: 127,     boost: 1,   col: '#9fb0d8'},
   ];
-  const SECRET_ODDS = 1444;
+  const SECRET_ODDS = 500000;
   const S = Object.assign({opens: 0, since: 0, counts: {}, hours: false, kies: 0}, store.d.saves.pirate);
   S.counts = S.counts || {};
   store.d.saves.pirate = S;
